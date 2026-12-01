@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas 7.3 Amar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #f7f5ff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at top left, #3b2467 0, transparent 38%),
+        linear-gradient(145deg, #17132a, #111827 70%);
+    }
+
+    .container {
+      width: min(100%, 920px);
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 13px;
+      border: 1px solid #ffffff20;
+      border-radius: 999px;
+      color: #e4d7ff;
+      background: #ffffff0c;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 8vw, 58px);
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: #c4a7ff;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: #b7b3c9;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .summary-card {
+      min-width: 140px;
+      padding: 15px 20px;
+      border: 1px solid #ffffff16;
+      border-radius: 16px;
+      background: #ffffff0b;
+      text-align: center;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .summary-card span {
+      color: #b7b3c9;
+      font-size: 13px;
+    }
+
+    .search {
+      display: block;
+      width: 100%;
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border: 1px solid #ffffff20;
+      border-radius: 14px;
+      outline: none;
+      color: #fff;
+      background: #ffffff0b;
+      font: inherit;
+    }
+
+    .search::placeholder {
+      color: #9995aa;
+    }
+
+    .search:focus {
+      border-color: #b998ff;
+      box-shadow: 0 0 0 3px #a77bff20;
+    }
+
+    .roster {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #ffffff12;
+      border-radius: 16px;
+      background: #ffffff09;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .student:hover {
+      transform: translateY(-2px);
+      background: #ffffff12;
+    }
+
+    .number {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      color: #e5d7ff;
+      background: #a77bff20;
+      font-weight: 700;
+    }
+
+    .student-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .student-name {
+      overflow-wrap: anywhere;
+      font-weight: 650;
+    }
+
+    .likes {
+      flex: 0 0 auto;
+      color: #ff8eae;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .empty {
+      display: none;
+      padding: 28px;
+      color: #b7b3c9;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #858198;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 28px 14px;
+      }
+
+      .summary-card {
+        min-width: 0;
+        flex: 1;
+        padding: 13px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">✨ Daftar teman sekelas</div>
+      <h1>Kelas <span>7.3 Amar</span></h1>
+      <p class="subtitle">Kenalan dengan teman-teman di kelas kita!</p>
+    </header>
+
+    <section class="summary" aria-label="Ringkasan kelas">
+      <div class="summary-card">
+        <strong id="student-count">0</strong>
+        <span>Siswa</span>
+      </div>
+      <div class="summary-card">
+        <strong id="like-count">0</strong>
+        <span>Total ♥</span>
+      </div>
+    </section>
+
+    <label>
+      <span hidden>Cari nama siswa</span>
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="🔎 Cari nama siswa..."
+        autocomplete="off"
+      />
+    </label>
+
+    <section class="roster" id="roster" aria-label="Daftar siswa"></section>
+    <p class="empty" id="empty">Nama siswa tidak ditemukan.</p>
+
+    <footer>Dibuat dengan ♥ untuk Kelas 7.3 Amar</footer>
+  </main>
+
+  <script>
+    const students = [
+      { number: "02", likes: 0, name: "Akmal" },
+      { number: "03", likes: 1, name: "Bian" },
+      { number: "04", likes: 7, name: "lexalland marhoon oke" },
+      { number: "05", likes: 1, name: "Icha" },
+      { number: "06", likes: 0, name: "Al" },
+      { number: "07", likes: 2, name: "Apple" },
+      { number: "08", likes: 3, name: "Aylaok👍🏻☆⋆｡𖦹°‧★" },
+      { number: "09", likes: 6, name: "Charles" },
+      { number: "10", likes: 4, name: "Bayu CRAFT" },
+      { number: "11", likes: 2, name: "Eza" },
+      { number: "12", likes: 7, name: "×FAYYADS×" },
+      { number: "13", likes: 7, name: "药师 Yaoshi🍂" },
+      { number: "14", likes: 3, name: "Inaya" },
+      { number: "15", likes: 0, name: "Natan" },
+      { number: "16", likes: 3, name: "Biancaaaa/ncaaa" },
+      { number: "17", likes: 4, name: "Keenan X Nolan El lambada" },
+      { number: "18", likes: 0, name: "Kènz" },
+      { number: "19", likes: 4, name: "Kepan dikira kepin" },
+      { number: "20", likes: 3, name: "ni? nisa" },
+      { number: "21", likes: 5, name: "rinnnn like chewy" },
+      { number: "22", likes: 6, name: "Lightning Mc'Naufal 513" },
+      { number: "23", likes: 13, name: "𝘼𝙠𝙨𝙖𝙧𝙖" },
+      { number: "24", likes: 4, name: "Abi eyyy santaiii" },
+      { number: "25", likes: 13, name: "れんじろ/Ryzz⚡" },
+      { number: "26", likes: 11, name: "Rafa Mau Tidur, Selamat Tidur" },
+      { number: "27", likes: 1, name: "Saif" },
+      { number: "28", likes: 0, name: "Ben" },
+      { number: "29", likes: 13, name: "Yoga" },
+      { number: "30", likes: 3, name: "raby atoel" },
+      { number: "31", likes: 3, name: "Raisa" },
+      { number: "32", likes: 5, name: "i'ah sop'iah" }
+    ];
+
+    const roster = document.getElementById("roster");
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+
+    document.getElementById("student-count").textContent = students.length;
+    document.getElementById("like-count").textContent =
+      students.reduce((total, student) => total + student.likes, 0);
+
+    function showStudents(query = "") {
+      const filtered = students.filter((student) =>
+        student.name.toLowerCase().includes(query.toLowerCase())
+      );
+
+      roster.replaceChildren();
+
+      filtered.forEach((student) => {
+        const card = document.createElement("article");
+        card.className = "student";
+
+        const number = document.createElement("div");
+        number.className = "number";
+        number.textContent = student.number;
+
+        const info = document.createElement("div");
+        info.className = "student-info";
+
+        const name = document.createElement("div");
+        name.className = "student-name";
+        name.textContent = student.name;
+
+        const likes = document.createElement("div");
+        likes.className = "likes";
+        likes.textContent = `♥ ${student.likes}`;
+
+        info.append(name);
+        card.append(number, info, likes);
+        roster.append(card);
+      });
+
+      empty.style.display = filtered.length ? "none" : "block";
+    }
+
+    search.addEventListener("input", (event) => {
+      showStudents(event.target.value.trim());
+    });
+
+    showStudents();
+  </script>
+</body>
+  </html>
